@@ -4,14 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Soma</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style2.css">
 </head>
 <body>
-    <h1>Soma</h1>
-    <p>
-    A soma é uma operação matemática que consiste em adicionar dois ou mais números para obter um resultado total. Por exemplo, se somarmos 2 e 3, o resultado será 5. A soma é representada pelo símbolo "+". Ela é uma das operações básicas da aritmética e é fundamental para muitas áreas da matemática e da vida cotidiana.
-    </p>
+</head>
+<body class="math-bg">
+    <div class="container">
+        <div class="hero card">
+            <a class="nav-link" href="index.html">← voltar</a>
+            <h1>Soma</h1>
+            <p class="lead">A soma é uma operação matemática que consiste em adicionar dois ou mais números para obter um resultado total. Use as ferramentas abaixo para testar diferentes modos de soma.</p>
+        </div>
 
-    <um href="pagina-2.html"aula="botão">proxima pagina</um>
+        <div class="card caixa">
+            <h1>Calculadora — Soma</h1>
+
+            <label for="a">Somar dois números</label>
+            <div class="row">
+                <input class="half" type="number" id="a" placeholder="Valor A">
+                <input class="half" type="number" id="b" placeholder="Valor B">
+            </div>
+            <button id="btn-somar-ab">Somar A + B</button>
+
+            <hr>
+
+            <label for="nValue">Somar 1 até N</label>
+            <input type="number" id="nValue" placeholder="Digite N (ex: 10)">
+            <button id="btn-somar-n" class="secondary">Somar 1..N</button>
+
+            <hr>
+
+            <label for="listValue">Somar lista de números (vírgula separado)</label>
+            <input type="text" id="listValue" placeholder="Ex: 2,3.5,10">
+            <button id="btn-somar-list">Somar lista</button>
+
+            <p id="resultado"></p>
+        </div>
+    </div>
+
+    <script src="soma.js"></script>
+</body>
+</html>
 </body>
 </html>
