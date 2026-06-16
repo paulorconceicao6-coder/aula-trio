@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subtração do 1 ao 10</title>
+    <style>
+        :root {
+            --primary: #2f3542;
+            --accent: #ff4757;
+            --success: #2ed573;
+            --background: #f1f2f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--primary);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: var(--accent);
+            color: white;
+            width: 100%;
+            text-align: center;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 2.2rem; }
+        header p { margin: 0.5rem 0 0 0; opacity: 0.9; }
+
+        main {
+            max-width: 900px;
+            width: 90%;
+            margin: 2rem 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            main { grid-template-columns: 1fr 1fr; }
+            .full-width { grid-column: span 2; }
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--accent);
+            margin-top: 0;
+            border-bottom: 2px solid var(--background);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Estilo da Seção de Seleção da Tabuada */
+        .seletor-tabuada {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            justify-content: center;
+        }
+
+        .btn-numero {
+            background-color: #e4e7eb;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .btn-numero.ativo, .btn-numero:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Estilo da Tabela de Tabuada */
+        .tabuada-lista {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 1.2rem;
+            line-height: 2rem;
+            text-align: center;
+        }
+
+        .tabuada-lista li {
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .tabuada-lista li:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+
+        /* Estilo do Jogo */
+        .jogo-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .equacao {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            letter-spacing: 2px;
+        }
+
+        input[type="number"] {
+            font-size: 1.5rem;
+            padding: 0.5rem;
+            width: 90px;
+            text-align: center;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--accent);
+        }
+
+        .botoes-container {
+            margin-top: 1rem;
+        }
+
+        .btn-acao {
+            font-size: 1.1rem;
+            padding: 0.6rem 1.2rem;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .btn-checar { background-color: var(--success); }
+        .btn-proximo { background-color: #747d8c; }
+
+        .feedback {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        .sucesso { color: var(--success); }
+        .erro { color: var(--accent); }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: auto;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Subtração: Do 1 ao 10</h1>
+        <p>Pratique e domine as tabelas de menos!</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Estudar Tabuada</h2>
+            <p>Escolha um número para ver sua tabuada de subtração:</p>
+            <div class="seletor-tabuada" id="seletor-botoes">
+                </div>
+            <ul class="tabuada-lista" id="corpo-tabuada">
+                </ul>
+        </section>
+
+        <section class="card jogo-container">
+            <h2>Desafio Interativo</h2>
+            <p>Resolva contas aleatórias variando de 1 a 10!</p>
+            
+            <div class="equacao" id="equacao">-- &minus; -- = ?</div>
+            
+            <div>
+                <input type="number" id="resposta-usuario" placeholder="?" autocomplete="off">
+            </div>
+
+            <div class="botoes-container">
+                <button class="btn-acao btn-checar" onclick="verificarResposta()">Verificar</button>
+                <button class="btn-acao btn-proximo" onclick="gerarDesafio()">Outra Conta</button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+        </section>
+    </main>
+
+    <footer>
+        Mundo da Matemática &copy; 2026
+    </footer>
+
+    <script>
+        // --- PARTE 1: LÓGICA DA TABUADA (ESTUDO) ---
+        const seletorBotoes = document.getElementById('seletor-botoes');
+        const corpoTabuada = document.getElementById('corpo-tabuada');
+
+        // Criar os botões de 1 a 10 dinamicamente
+        for (let i = 1; i <= 10; i++) {
+            const botao = document.createElement('button');
+            botao.innerText = i;
+            botao.className = 'btn-numero';
+            if (i === 1) botao.classList.add('ativo');
+            botao.onclick = () => alternarTabuada(i, botao);
+            seletorBotoes.appendChild(botao);
+        }
+
+        function alternarTabuada(numero, botaoClicado) {
+            // Remove classe ativa de todos e adiciona no clicado
+            document.querySelectorAll('.btn-numero').forEach(b => b.classList.remove('ativo'));
+            botaoClicado.classList.add('ativo');
+
+            // Gera a lista da tabuada (ex: se escolheu 5, faz de 5-0 até 15-5)
+            corpoTabuada.innerHTML = '';
+            for (let i = 0; i <= 10; i++) {
+                const minuendo = numero + i;
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${minuendo}</strong> &minus; <strong>${numero}</strong> = ${i}`;
+                corpoTabuada.appendChild(li);
+            }
+        }
+
+        // --- PARTE 2: LÓGICA DO JOGO (TREINO) ---
+        let numero1 = 0;
+        let numero2 = 0;
+        let respostaCorreta = 0;
+
+        function gerarDesafio() {
+            // Define o subtraendo (o número que se retira) entre 1 e 10
+            numero2 = Math.floor(Math.random() * 10) + 1;
+            // Define o resto/resultado entre 0 e 10
+            let resto = Math.floor(Math.random() * 11);
+            // O minuendo será a soma dos dois, garantindo resposta exata e sem negativos
+            numero1 = numero2 + resto;
+            
+            respostaCorreta = resto;
+
+            document.getElementById('equacao').innerHTML = `${numero1} &minus; ${numero2} = ?`;
+            document.getElementById('resposta-usuario').value = '';
+            document.getElementById('feedback').innerText = '';
+            document.getElementById('resposta-usuario').focus();
+        }
+
+        function verificarResposta() {
+            const campoResposta = document.getElementById('resposta-usuario');
+            const respostaUsuario = parseInt(campoResposta.value);
+            const feedback = document.getElementById('feedback');
+
+            if (isNaN(respostaUsuario)) {
+                feedback.className = "feedback erro";
+                feedback.innerText = "Digite um número!";
+                return;
+            }
+
+            if (respostaUsuario === respostaCorreta) {
+                feedback.className = "feedbacksucesso";
+                feedback.innerHTML = "<span class='sucesso'>Correto! Excelente! 🎉</span>";
+            } else {
+                feedback.className = "feedback erro";
+                feedback.innerText = `Incorreto. Dica: Se você tem ${numero1} e tira ${numero2}, sobram...`;
+            }
+        }
+
+        // Atalho do teclado
+        document.getElementById('resposta-usuario').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') verificarResposta();
+        });
+
+        // Inicialização padrão ao carregar a página
+        window.onload = () => {
+            alternarTabuada(1, document.querySelector('.btn-numero'));
+            gerarDesafio();
+        };
+    </script>
+</body>
+</html>
