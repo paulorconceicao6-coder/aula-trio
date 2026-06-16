@@ -1,0 +1,59 @@
+:root{
+    --bg-1:#0f1724;
+    --bg-2:#071029;
+    --accent:#6ee7b7;
+    --muted:#9aa8b2;
+    --card:#0b1320;
+    --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: Consolas, "Liberation Mono", Menlo, monospace;
+    background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 15%), linear-gradient(135deg,var(--bg-1),var(--bg-2));
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+}
+
+.math-app{width:100%;max-width:760px}
+.math-header{text-align:center;margin-bottom:18px}
+.math-header h1{color:var(--accent);margin:0;font-size:1.6rem;letter-spacing:0.6px}
+.math-header .subtitle{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
+
+.math-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    padding:22px;
+    border-radius:12px;
+    box-shadow:0 6px 30px rgba(2,6,23,0.6);
+}
+
+.math-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.field{display:flex;flex-direction:column}
+.field span{font-size:0.85rem;color:var(--muted);margin-bottom:6px}
+.field input{
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,0.04);
+    color:var(--accent);
+    padding:10px 12px;border-radius:8px;font-size:1rem;outline:none;
+}
+.field input:focus{box-shadow:0 0 0 4px rgba(110,231,183,0.06);border-color:var(--accent)}
+
+.actions{grid-column:1 / -1;display:flex;gap:10px;margin-top:4px}
+button{background:linear-gradient(90deg,var(--accent),#39b8c5);border:none;padding:10px 14px;color:#042022;border-radius:8px;font-weight:700;cursor:pointer}
+button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+button:active{transform:translateY(1px)}
+
+.result{grid-column:1 / -1;margin-top:14px;padding:14px;border-radius:8px;background:rgba(255,255,255,0.015);color:var(--accent);font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.result.error{color:#ff8b8b}
+.equation{font-family:inherit;color:var(--accent)}
+
+@media (max-width:560px){
+    .math-form{grid-template-columns:1fr}
+    .math-header h1{font-size:1.3rem}
+}

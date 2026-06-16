@@ -4,8 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style-math.css">
 </head>
 <body>
-    
+    <main class="math-app">
+        <header class="math-header">
+            <h1>Multiplicador — Modo: Multiplicação</h1>
+            <p class="subtitle">Insira dois números e veja o produto.</p>
+        </header>
+
+        <section class="math-card">
+            <form id="mul-form" class="math-form" autocomplete="off">
+                <label class="field">
+                    <span>Valor A</span>
+                    <input id="a" type="number" step="any" placeholder="Ex: 3.14" required>
+                </label>
+
+                <label class="field">
+                    <span>Valor B</span>
+                    <input id="b" type="number" step="any" placeholder="Ex: 2" required>
+                </label>
+
+                <div class="actions">
+                    <button id="calc" type="submit">Multiplicar</button>
+                    <button id="clear" type="button" class="secondary">Limpar</button>
+                </div>
+
+                <div id="result" class="result" aria-live="polite">—</div>
+            </form>
+        </section>
+    </main>
+
+    <script src="multiplicacao.js"></script>
 </body>
 </html>
